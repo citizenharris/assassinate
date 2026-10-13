@@ -50,10 +50,7 @@ function applyStaticTranslations(): void {
   });
 
   document.querySelectorAll<HTMLElement>("[data-i18n-aria-label]").forEach((el) => {
-    el.setAttribute(
-      "aria-label",
-      t(el.dataset["i18nAriaLabel"] as Parameters<typeof t>[0])
-    );
+    el.setAttribute("aria-label", t(el.dataset["i18nAriaLabel"] as Parameters<typeof t>[0]));
   });
 }
 
@@ -193,8 +190,7 @@ function renameRoom(roomKey: string): void {
 function renderWeaponCount(): void {
   const el = getElement("weapon-count");
   const count = buildWeaponPool(selectedRooms).length;
-  el.textContent =
-    count === 0 ? t("noWeaponsAvailable") : d().weaponCount(count);
+  el.textContent = count === 0 ? t("noWeaponsAvailable") : d().weaponCount(count);
   el.className = count === 0 ? "hint hint--warn" : "hint hint--ok";
 }
 
