@@ -77,6 +77,18 @@ test.describe("Christmas theme", () => {
       });
     }
 
+    for (const [theme, font] of [
+      ["candy-cane", "Mountains of Christmas"],
+      ["holly", "Cinzel Decorative"],
+    ]) {
+      test(`sets the ${theme} title in ${font}, in capitals`, async ({ page }) => {
+        await pickTheme(page, theme);
+        const title = page.locator("h1");
+        await expect(title).toHaveCSS("font-family", new RegExp(`^"${font}"`));
+        await expect(title).toHaveCSS("text-transform", "uppercase");
+      });
+    }
+
     test("draws a different title icon for each theme", async ({ page }) => {
       const candyCane = await titleIcon(page);
       await pickTheme(page, "holly");

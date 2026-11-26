@@ -1,6 +1,8 @@
 /* ── Fonts ───────────────────────────────────────────────────────────────── */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap");
+/* The two decorative faces are only for the Christmas title. Browsers fetch
+   a font file only when text uses it, so they cost nothing out of season. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Mountains+of+Christmas:wght@700&family=Cinzel+Decorative:wght@900&display=swap");
 
 /* ── Design tokens ───────────────────────────────────────────────────────── */
 
@@ -718,6 +720,9 @@ button:active {
 .theme-christmas {
   --xmas-particle: 255 255 255;
   --xmas-trim-width: 4px;
+  --xmas-title-font: "Inter", system-ui, sans-serif;
+  --xmas-title-weight: 800;
+  --xmas-title-spacing: 0.06em;
 }
 
 /* Peppermint red and white stripes. */
@@ -733,6 +738,9 @@ button:active {
   --xmas-title-glow: rgba(255, 255, 255, 0.3);
   /* A gingerbread man with a knife in his back. */
   --xmas-icon: url("./assets/gingerbread-assassin.svg");
+  --xmas-title-font: "Mountains of Christmas", "Inter", serif;
+  --xmas-title-weight: 700;
+  --xmas-title-spacing: 0.04em;
 }
 
 /* Dark leaves and red berries. */
@@ -754,6 +762,9 @@ button:active {
   --xmas-title-glow: rgba(220, 38, 38, 0.3);
   /* A dagger with a holly sprig tied round the hilt. */
   --xmas-icon: url("./assets/holly-dagger.svg");
+  --xmas-title-font: "Cinzel Decorative", "Inter", serif;
+  --xmas-title-weight: 900;
+  --xmas-title-spacing: 0.04em;
 }
 
 /* ── Shared Christmas decoration ── */
@@ -806,7 +817,12 @@ button:active {
   }
 }
 
+/* Each theme's title face, still in capitals like the plain title. The
+   weights are the ones each face ships, so the browser never fakes a bold. */
 .theme-christmas h1 {
+  font-family: var(--xmas-title-font);
+  font-weight: var(--xmas-title-weight);
+  letter-spacing: var(--xmas-title-spacing);
   text-shadow: 0 0 18px var(--xmas-title-glow);
 }
 
