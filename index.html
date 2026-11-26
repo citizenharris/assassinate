@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Assassin</title>
-    <script type="module" crossorigin src="./assets/index-C4JypLhe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-22t4QIiG.css">
+    <script type="module" crossorigin src="./assets/index-d--Qx8FB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCfkJYJW.css">
   </head>
   <body>
     <audio id="bg-audio" src="./doot-doot.mp3" loop></audio>
@@ -22,14 +22,30 @@
       id="theme-btn"
       class="theme-btn hidden"
       aria-label="Christmas theme"
-      aria-pressed="true"
+      aria-expanded="false"
+      aria-controls="theme-menu"
       data-i18n-aria-label="themeAriaLabel"
     >
       ❄
     </button>
+    <div id="theme-menu" class="theme-menu hidden">
+      <button class="theme-option" data-xmas-theme="candy-cane" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeCandyCane">Candy Cane</span>
+      </button>
+      <button class="theme-option" data-xmas-theme="holly" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeHolly">Holly</span>
+      </button>
+      <button class="theme-option" data-xmas-theme="off" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeOff">Off</span>
+      </button>
+    </div>
 
     <div class="container">
-      <h1 data-i18n="h1">🔪 Assassin 🔪</h1>
+      <h1>
+        <span class="title-icon" aria-hidden="true"></span>
+        <span data-i18n="h1">Assassin</span>
+        <span class="title-icon" aria-hidden="true"></span>
+      </h1>
 
       <!-- ── Setup screen ──────────────────────────────────────────────── -->
       <div id="setup-screen">
