@@ -325,26 +325,31 @@ function loadFromHash(): boolean {
 // v1.1.0, so renaming the key would bring the theme back for those players.
 const THEME_OFF_YEAR_KEY = "christmasThemeOffYear";
 
-// Storage can throw (blocked cookies, private browsing); the theme is
-// cosmetic, so it must never stop the game from initialising.
-function readOffSeason(): string | null {
+// Storage can throw (blocked cookies, private browsing). The theme is
+// cosmetic, so a failure must never stop the game from initialising; at
+// worst the off choice lasts for this page load only.
+function tryStorage<T>(action: (storage: Storage) => T, fallback: T): T {
   try {
-    return window.localStorage.getItem(THEME_OFF_YEAR_KEY);
+    return action(window.localStorage);
   } catch {
-    return null;
+    return fallback;
   }
 }
 
-function saveThemeChoice(on: boolean): void {
-  try {
-    if (on) {
-      window.localStorage.removeItem(THEME_OFF_YEAR_KEY);
-    } else {
-      window.localStorage.setItem(THEME_OFF_YEAR_KEY, seasonOf(new Date()));
-    }
-  } catch {
-    // Choice lasts for this page load only.
-  }
+function readOffSeason(): string | null {
+  return tryStorage((storage) => storage.getItem(THEME_OFF_YEAR_KEY), null);
+}
+
+function saveOffSeason(now: Date): void {
+  tryStorage((storage) => {
+    storage.setItem(THEME_OFF_YEAR_KEY, seasonOf(now));
+  }, undefined);
+}
+
+function clearOffSeason(): void {
+  tryStorage((storage) => {
+    storage.removeItem(THEME_OFF_YEAR_KEY);
+  }, undefined);
 }
 
 function setChristmasTheme(on: boolean): void {
@@ -365,7 +370,11 @@ function initChristmasTheme(): void {
   themeBtn.addEventListener("click", () => {
     const on = !document.documentElement.classList.contains("theme-christmas");
     setChristmasTheme(on);
-    saveThemeChoice(on);
+    if (on) {
+      clearOffSeason();
+    } else {
+      saveOffSeason(new Date());
+    }
   });
 }
 
