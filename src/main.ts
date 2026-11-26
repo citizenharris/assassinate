@@ -323,7 +323,7 @@ function loadFromHash(): boolean {
 
 // Holds the season the theme was turned off in (see seasonOf). Shipped in
 // v1.1.0, so renaming the key would bring the theme back for those players.
-const THEME_OFF_YEAR_KEY = "christmasThemeOffYear";
+const THEME_OFF_SEASON_KEY = "christmasThemeOffYear";
 
 // Storage can throw (blocked cookies, private browsing). The theme is
 // cosmetic, so a failure must never stop the game from initialising; at
@@ -337,18 +337,18 @@ function tryStorage<T>(action: (storage: Storage) => T, fallback: T): T {
 }
 
 function readOffSeason(): string | null {
-  return tryStorage((storage) => storage.getItem(THEME_OFF_YEAR_KEY), null);
+  return tryStorage((storage) => storage.getItem(THEME_OFF_SEASON_KEY), null);
 }
 
 function saveOffSeason(now: Date): void {
   tryStorage((storage) => {
-    storage.setItem(THEME_OFF_YEAR_KEY, seasonOf(now));
+    storage.setItem(THEME_OFF_SEASON_KEY, seasonOf(now));
   }, undefined);
 }
 
 function clearOffSeason(): void {
   tryStorage((storage) => {
-    storage.removeItem(THEME_OFF_YEAR_KEY);
+    storage.removeItem(THEME_OFF_SEASON_KEY);
   }, undefined);
 }
 
