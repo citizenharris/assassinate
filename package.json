@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "release": "scripts/release.sh",
-    "preversion": "npm test",
+    "preversion": "npm run format:check && npm test && npm run test:e2e",
     "predeploy": "scripts/check-deployable.sh",
     "deploy": "npm run build && git push --follow-tags && gh-pages -d dist -m \"Deploy v$npm_package_version\""
   },
