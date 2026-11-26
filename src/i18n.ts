@@ -136,7 +136,7 @@ export function translateWeapon(weapon: string): string {
 const STATIC = {
   en: {
     title: "Assassin",
-    h1: "🔪 Assassin 🔪",
+    h1: "Assassin",
     playersHeading: "Players",
     playerInputPlaceholder: "First name...",
     addPlayerBtn: "Add",
@@ -181,7 +181,7 @@ const STATIC = {
   },
   it: {
     title: "Assassino",
-    h1: "🔪 Assassino 🔪",
+    h1: "Assassino",
     playersHeading: "Giocatori",
     playerInputPlaceholder: "Nome...",
     addPlayerBtn: "Aggiungi",

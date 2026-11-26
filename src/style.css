@@ -105,6 +105,10 @@ body::before {
 
 /* ── Headings ────────────────────────────────────────────────────────────── */
 
+.title-icon::before {
+  content: "🔪";
+}
+
 h1 {
   font-family: "Inter", system-ui, sans-serif;
   font-size: 2.4rem;
@@ -727,6 +731,8 @@ button:active {
   --xmas-accent-dim: rgba(231, 76, 60, 0.45);
   --xmas-highlight: var(--red-bright);
   --xmas-title-glow: rgba(255, 255, 255, 0.3);
+  /* A gingerbread man with a knife in his back. */
+  --xmas-icon: url("./assets/gingerbread-assassin.svg");
 }
 
 /* Dark leaves and red berries. */
@@ -746,6 +752,8 @@ button:active {
   --xmas-accent-dim: rgba(21, 128, 61, 0.5);
   --xmas-highlight: #dc2626;
   --xmas-title-glow: rgba(220, 38, 38, 0.3);
+  /* A dagger with a holly sprig tied round the hilt. */
+  --xmas-icon: url("./assets/holly-dagger.svg");
 }
 
 /* ── Shared Christmas decoration ── */
@@ -800,6 +808,21 @@ button:active {
 
 .theme-christmas h1 {
   text-shadow: 0 0 18px var(--xmas-title-glow);
+}
+
+/* Each theme draws its own icon in place of the daggers. The right-hand
+   one is mirrored so the pair face each other across the title. */
+.theme-christmas .title-icon::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.22em;
+  background: var(--xmas-icon) center / contain no-repeat;
+}
+
+.theme-christmas .title-icon:last-child::before {
+  transform: scaleX(-1);
 }
 
 /* The theme's trim as a ring round the main boxes. It sits over the box's

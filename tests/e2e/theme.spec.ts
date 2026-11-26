@@ -9,6 +9,18 @@ async function pickTheme(page: Page, theme: string): Promise<void> {
   await page.locator(`.theme-option[data-xmas-theme="${theme}"]`).click();
 }
 
+// The title icons are drawn by CSS, so read them from the computed style:
+// the daggers as text content, each theme's icon as a background image.
+function titleIcon(page: Page): Promise<{ content: string; image: string }> {
+  return page
+    .locator(".title-icon")
+    .first()
+    .evaluate((el) => {
+      const style = getComputedStyle(el, "::before");
+      return { content: style.content, image: style.backgroundImage };
+    });
+}
+
 test.describe("Christmas theme", () => {
   test.describe("in season", () => {
     test.beforeEach(async ({ page }) => {
@@ -53,6 +65,23 @@ test.describe("Christmas theme", () => {
       await pickTheme(page, "holly");
       await page.reload();
       await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
+    });
+
+    for (const theme of ["candy-cane", "holly"]) {
+      test(`replaces the title daggers with the ${theme} icon`, async ({ page }) => {
+        await pickTheme(page, theme);
+        const icon = await titleIcon(page);
+        expect(icon.content).toBe('""');
+        // Vite inlines the small SVGs as data URIs, so the file names are gone.
+        expect(icon.image).toContain("image/svg+xml");
+      });
+    }
+
+    test("draws a different title icon for each theme", async ({ page }) => {
+      const candyCane = await titleIcon(page);
+      await pickTheme(page, "holly");
+      const holly = await titleIcon(page);
+      expect(holly.image).not.toBe(candyCane.image);
     });
 
     test("can be turned off", async ({ page }) => {
@@ -105,6 +134,10 @@ test.describe("Christmas theme", () => {
     test.beforeEach(async ({ page }) => {
       await page.clock.setFixedTime(OUT_OF_SEASON);
       await page.goto("/");
+    });
+
+    test("keeps the daggers in the title", async ({ page }) => {
+      expect((await titleIcon(page)).content).toBe('"🔪"');
     });
 
     test("is off", async ({ page }) => {
