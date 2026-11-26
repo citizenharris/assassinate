@@ -321,21 +321,31 @@ function loadFromHash(): boolean {
 
 // ── Christmas theme ───────────────────────────────────────────────────────────
 
-const THEME_STORAGE_KEY = "christmasTheme";
+// Holds the year the theme was turned off. The season sits inside one
+// calendar year, so the choice lapses on its own when next season starts.
+const THEME_OFF_YEAR_KEY = "christmasThemeOffYear";
+
+function currentYear(): string {
+  return String(new Date().getFullYear());
+}
 
 // Storage can throw (blocked cookies, private browsing); the theme is
 // cosmetic, so it must never stop the game from initialising.
-function readThemeChoice(): string | null {
+function isTurnedOffThisSeason(): boolean {
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY);
+    return window.localStorage.getItem(THEME_OFF_YEAR_KEY) === currentYear();
   } catch {
-    return null;
+    return false;
   }
 }
 
 function saveThemeChoice(on: boolean): void {
   try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, on ? "on" : "off");
+    if (on) {
+      window.localStorage.removeItem(THEME_OFF_YEAR_KEY);
+    } else {
+      window.localStorage.setItem(THEME_OFF_YEAR_KEY, currentYear());
+    }
   } catch {
     // Choice lasts for this page load only.
   }
@@ -352,7 +362,7 @@ function initChristmasTheme(): void {
 
   const themeBtn = getElement("theme-btn");
   themeBtn.classList.remove("hidden");
-  setChristmasTheme(readThemeChoice() !== "off");
+  setChristmasTheme(!isTurnedOffThisSeason());
 
   themeBtn.addEventListener("click", () => {
     const on = !document.documentElement.classList.contains("theme-christmas");

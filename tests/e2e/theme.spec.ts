@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const IN_SEASON = new Date("2026-12-01T12:00:00");
 const OUT_OF_SEASON = new Date("2026-07-01T12:00:00");
+const NEXT_SEASON = new Date("2027-11-20T12:00:00");
 
 test.describe("Christmas theme", () => {
   test.describe("in season", () => {
@@ -32,6 +33,14 @@ test.describe("Christmas theme", () => {
       await page.reload();
       await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
       await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
+    });
+
+    test("comes back on the next season after being turned off", async ({ page }) => {
+      await page.locator("#theme-btn").click();
+      await page.clock.setFixedTime(NEXT_SEASON);
+      await page.reload();
+      await expect(page.locator("html")).toHaveClass(/theme-christmas/);
+      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "true");
     });
   });
 
