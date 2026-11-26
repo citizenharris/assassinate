@@ -1,8 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const IN_SEASON = new Date("2026-12-01T12:00:00");
 const OUT_OF_SEASON = new Date("2026-07-01T12:00:00");
 const NEXT_SEASON = new Date("2027-11-20T12:00:00");
+
+async function pickTheme(page: Page, theme: string): Promise<void> {
+  await page.locator("#theme-btn").click();
+  await page.locator(`.theme-option[data-xmas-theme="${theme}"]`).click();
+}
 
 test.describe("Christmas theme", () => {
   test.describe("in season", () => {
@@ -15,24 +20,61 @@ test.describe("Christmas theme", () => {
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
     });
 
-    test("can be turned off", async ({ page }) => {
+    test("is the candy cane theme by default", async ({ page }) => {
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "candy-cane");
+    });
+
+    test("keeps the picker closed until asked", async ({ page }) => {
+      await expect(page.locator("#theme-menu")).toBeHidden();
       await page.locator("#theme-btn").click();
+      await expect(page.locator("#theme-menu")).toBeVisible();
+      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-expanded", "true");
+    });
+
+    test("closes the picker on Escape", async ({ page }) => {
+      await page.locator("#theme-btn").click();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#theme-menu")).toBeHidden();
+    });
+
+    for (const theme of ["holly", "candy-cane"]) {
+      test(`can switch to ${theme}`, async ({ page }) => {
+        await pickTheme(page, theme);
+        await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", theme);
+        await expect(page.locator(`.theme-option[data-xmas-theme="${theme}"]`)).toHaveAttribute(
+          "aria-pressed",
+          "true"
+        );
+        await expect(page.locator("#theme-menu")).toBeHidden();
+      });
+    }
+
+    test("remembers the chosen theme after a reload", async ({ page }) => {
+      await pickTheme(page, "holly");
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
+    });
+
+    test("can be turned off", async ({ page }) => {
+      await pickTheme(page, "off");
       await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
-      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
+      await expect(page.locator('.theme-option[data-xmas-theme="off"]')).toHaveAttribute(
+        "aria-pressed",
+        "true"
+      );
     });
 
     test("can be turned back on", async ({ page }) => {
-      await page.locator("#theme-btn").click();
-      await page.locator("#theme-btn").click();
+      await pickTheme(page, "off");
+      await pickTheme(page, "holly");
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
-      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
     });
 
     test("stays off after a reload once turned off", async ({ page }) => {
-      await page.locator("#theme-btn").click();
+      await pickTheme(page, "off");
       await page.reload();
       await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
-      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
     });
 
     test("stays off when v1.1.0 saved it as off this season", async ({ page }) => {
@@ -44,11 +86,18 @@ test.describe("Christmas theme", () => {
     });
 
     test("comes back on the next season after being turned off", async ({ page }) => {
-      await page.locator("#theme-btn").click();
+      await pickTheme(page, "off");
       await page.clock.setFixedTime(NEXT_SEASON);
       await page.reload();
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
-      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "true");
+    });
+
+    test("comes back as the chosen theme the next season", async ({ page }) => {
+      await pickTheme(page, "holly");
+      await pickTheme(page, "off");
+      await page.clock.setFixedTime(NEXT_SEASON);
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
     });
   });
 
@@ -62,8 +111,9 @@ test.describe("Christmas theme", () => {
       await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
     });
 
-    test("offers no toggle", async ({ page }) => {
+    test("offers no picker", async ({ page }) => {
       await expect(page.locator("#theme-btn")).toBeHidden();
+      await expect(page.locator("#theme-menu")).toBeHidden();
     });
   });
 });

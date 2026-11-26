@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { isChristmasSeason, isTurnedOffThisSeason, seasonOf } from "../src/theme.ts";
+import {
+  isChristmasSeason,
+  isTurnedOffThisSeason,
+  parseChristmasTheme,
+  seasonOf,
+} from "../src/theme.ts";
+
+describe("parseChristmasTheme", () => {
+  it("reads a known theme", () => {
+    expect(parseChristmasTheme("holly")).toBe("holly");
+  });
+
+  it("is candy cane when nothing was chosen", () => {
+    expect(parseChristmasTheme(null)).toBe("candy-cane");
+  });
+
+  it("is candy cane for a theme it doesn't know", () => {
+    expect(parseChristmasTheme("tinsel")).toBe("candy-cane");
+  });
+});
 
 describe("isChristmasSeason", () => {
   it("starts on 15 November", () => {

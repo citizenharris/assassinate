@@ -1,7 +1,14 @@
 import { DEFAULT_ROOMS, ROOM_WEAPONS } from "./data.ts";
 import { buildWeaponPool, decodeConfig, encodeConfig, setup, titleCase } from "./game.ts";
 import { d, getLang, setLang, t, translateRoom, translateWeapon } from "./i18n.ts";
-import { isChristmasSeason, isTurnedOffThisSeason, seasonOf, type Season } from "./theme.ts";
+import {
+  isChristmasSeason,
+  isTurnedOffThisSeason,
+  parseChristmasTheme,
+  seasonOf,
+  type ChristmasTheme,
+  type Season,
+} from "./theme.ts";
 import type { Plots } from "./types.ts";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -355,29 +362,80 @@ function clearOffSeason(): void {
   }, undefined);
 }
 
-function setChristmasTheme(on: boolean): void {
-  document.documentElement.classList.toggle("theme-christmas", on);
-  getElement("theme-btn").setAttribute("aria-pressed", String(on));
+// Kept apart from the off season so turning the theme off and back on
+// returns to the same one, and the choice carries into next season.
+const THEME_CHOICE_KEY = "christmasTheme";
+
+function readThemeChoice(): ChristmasTheme {
+  return parseChristmasTheme(tryStorage((storage) => storage.getItem(THEME_CHOICE_KEY), null));
+}
+
+function saveThemeChoice(theme: ChristmasTheme): void {
+  tryStorage((storage) => {
+    storage.setItem(THEME_CHOICE_KEY, theme);
+  }, undefined);
+}
+
+type ThemeSelection = ChristmasTheme | "off";
+
+function showChristmasTheme(selection: ThemeSelection): void {
+  const root = document.documentElement;
+  root.classList.toggle("theme-christmas", selection !== "off");
+  if (selection === "off") {
+    delete root.dataset["xmasTheme"];
+  } else {
+    root.dataset["xmasTheme"] = selection;
+  }
+  document.querySelectorAll<HTMLElement>(".theme-option").forEach((option) => {
+    option.setAttribute("aria-pressed", String(option.dataset["xmasTheme"] === selection));
+  });
+}
+
+function setThemeMenuOpen(open: boolean): void {
+  getElement("theme-menu").classList.toggle("hidden", !open);
+  getElement("theme-btn").setAttribute("aria-expanded", String(open));
 }
 
 function initChristmasTheme(): void {
   const now = new Date();
 
-  // Out of season the theme stays off and the toggle stays hidden.
+  // Out of season the theme stays off and the picker stays hidden.
   if (!isChristmasSeason(now)) return;
 
   const themeBtn = getElement("theme-btn");
+  const themeMenu = getElement("theme-menu");
   themeBtn.classList.remove("hidden");
-  setChristmasTheme(!isTurnedOffThisSeason(readOffSeason(), now));
+  showChristmasTheme(isTurnedOffThisSeason(readOffSeason(), now) ? "off" : readThemeChoice());
 
   themeBtn.addEventListener("click", () => {
-    const on = !document.documentElement.classList.contains("theme-christmas");
-    setChristmasTheme(on);
-    if (on) {
-      clearOffSeason();
-    } else {
+    setThemeMenuOpen(themeMenu.classList.contains("hidden"));
+  });
+
+  themeMenu.addEventListener("click", (event) => {
+    const option = (event.target as HTMLElement).closest<HTMLElement>(".theme-option");
+    if (!option) return;
+    const selection = option.dataset["xmasTheme"];
+    if (selection === "off") {
       saveOffSeason(new Date());
+      showChristmasTheme("off");
+    } else {
+      const theme = parseChristmasTheme(selection ?? null);
+      clearOffSeason();
+      saveThemeChoice(theme);
+      showChristmasTheme(theme);
     }
+    setThemeMenuOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    if (!themeMenu.contains(target) && !themeBtn.contains(target)) setThemeMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || themeMenu.classList.contains("hidden")) return;
+    setThemeMenuOpen(false);
+    themeBtn.focus();
   });
 }
 

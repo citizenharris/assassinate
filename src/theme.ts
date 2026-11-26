@@ -4,6 +4,16 @@ export function isChristmasSeason(date: Date): boolean {
   return date.getMonth() > NOVEMBER || (date.getMonth() === NOVEMBER && date.getDate() >= 15);
 }
 
+export const CHRISTMAS_THEMES = ["candy-cane", "holly"] as const;
+
+export type ChristmasTheme = (typeof CHRISTMAS_THEMES)[number];
+
+// Unknown names fall back to the first theme, so a theme dropped in a later
+// release still leaves the player with a Christmas theme rather than none.
+export function parseChristmasTheme(stored: string | null): ChristmasTheme {
+  return CHRISTMAS_THEMES.find((theme) => theme === stored) ?? CHRISTMAS_THEMES[0];
+}
+
 /** A Christmas season, identified by the calendar year it falls in. */
 export type Season = number;
 

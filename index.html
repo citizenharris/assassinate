@@ -21,11 +21,23 @@
       id="theme-btn"
       class="theme-btn hidden"
       aria-label="Christmas theme"
-      aria-pressed="true"
+      aria-expanded="false"
+      aria-controls="theme-menu"
       data-i18n-aria-label="themeAriaLabel"
     >
       ❄
     </button>
+    <div id="theme-menu" class="theme-menu hidden">
+      <button class="theme-option" data-xmas-theme="candy-cane" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeCandyCane">Candy Cane</span>
+      </button>
+      <button class="theme-option" data-xmas-theme="holly" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeHolly">Holly</span>
+      </button>
+      <button class="theme-option" data-xmas-theme="off" aria-pressed="false">
+        <span class="theme-swatch"></span><span data-i18n="themeOff">Off</span>
+      </button>
+    </div>
 
     <div class="container">
       <h1 data-i18n="h1">🔪 Assassin 🔪</h1>
