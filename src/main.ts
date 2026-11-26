@@ -321,6 +321,26 @@ function loadFromHash(): boolean {
 
 // ── Christmas theme ───────────────────────────────────────────────────────────
 
+const THEME_STORAGE_KEY = "christmasTheme";
+
+// Storage can throw (blocked cookies, private browsing); the theme is
+// cosmetic, so it must never stop the game from initialising.
+function readThemeChoice(): string | null {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveThemeChoice(on: boolean): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, on ? "on" : "off");
+  } catch {
+    // Choice lasts for this page load only.
+  }
+}
+
 function setChristmasTheme(on: boolean): void {
   document.documentElement.classList.toggle("theme-christmas", on);
   getElement("theme-btn").setAttribute("aria-pressed", String(on));
@@ -332,10 +352,12 @@ function initChristmasTheme(): void {
 
   const themeBtn = getElement("theme-btn");
   themeBtn.classList.remove("hidden");
-  setChristmasTheme(true);
+  setChristmasTheme(readThemeChoice() !== "off");
 
   themeBtn.addEventListener("click", () => {
-    setChristmasTheme(!document.documentElement.classList.contains("theme-christmas"));
+    const on = !document.documentElement.classList.contains("theme-christmas");
+    setChristmasTheme(on);
+    saveThemeChoice(on);
   });
 }
 

@@ -26,6 +26,13 @@ test.describe("Christmas theme", () => {
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
       await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "true");
     });
+
+    test("stays off after a reload once turned off", async ({ page }) => {
+      await page.locator("#theme-btn").click();
+      await page.reload();
+      await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
+      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
+    });
   });
 
   test.describe("out of season", () => {
