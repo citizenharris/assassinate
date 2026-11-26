@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+
+const IN_SEASON = new Date("2026-12-01T12:00:00");
+const OUT_OF_SEASON = new Date("2026-07-01T12:00:00");
+
+test.describe("Christmas theme", () => {
+  test.describe("in season", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.clock.setFixedTime(IN_SEASON);
+      await page.goto("/");
+    });
+
+    test("is on by default", async ({ page }) => {
+      await expect(page.locator("html")).toHaveClass(/theme-christmas/);
+    });
+  });
+
+  test.describe("out of season", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.clock.setFixedTime(OUT_OF_SEASON);
+      await page.goto("/");
+    });
+
+    test("is off", async ({ page }) => {
+      await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
+    });
+  });
+});

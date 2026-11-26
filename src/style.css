@@ -614,6 +614,102 @@ button:active {
   color: var(--text-dim);
 }
 
+/* ── Christmas theme ─────────────────────────────────────────────────────── */
+
+/* Decoration only: pseudo-elements and colours, so layout, text and
+   clicks behave exactly as they do with the theme off. */
+
+.theme-christmas {
+  --xmas-green: #2e9e5b;
+  --xmas-green-dim: rgba(46, 158, 91, 0.35);
+  --xmas-gold: #e8b64c;
+}
+
+.theme-christmas body::before {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(192, 57, 43, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 0%, rgba(46, 158, 91, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 0%, rgba(46, 158, 91, 0.3) 0%, transparent 55%);
+}
+
+.theme-christmas body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 140px 90px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2.5px 2.5px at 220px 200px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 100px 150px, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(2px 2px at 260px 30px, rgba(255, 255, 255, 0.3), transparent);
+  background-size:
+    200px 200px,
+    290px 290px,
+    370px 370px,
+    230px 230px,
+    330px 330px;
+  animation: snowfall 24s linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  to {
+    /* Each layer moves a whole number of tiles, so the loop is seamless. */
+    background-position:
+      0 400px,
+      0 580px,
+      0 370px,
+      0 460px,
+      0 330px;
+  }
+}
+
+.theme-christmas h1 {
+  position: relative;
+  text-shadow: 0 0 18px rgba(232, 182, 76, 0.25);
+}
+
+/* Fairy-light garland under the title, positioned absolutely so the
+   page doesn't shift when the theme is toggled. */
+.theme-christmas h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  width: 180px;
+  height: 6px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle, var(--red-bright) 2.5px, transparent 3px) 0 0 / 36px 6px repeat-x,
+    radial-gradient(circle, var(--xmas-green) 2.5px, transparent 3px) 12px 0 / 36px 6px repeat-x,
+    radial-gradient(circle, var(--xmas-gold) 2.5px, transparent 3px) 24px 0 / 36px 6px repeat-x;
+}
+
+.theme-christmas .setup-section,
+.theme-christmas .rules,
+.theme-christmas .play-input-group {
+  border-top-color: var(--xmas-green-dim);
+}
+
+.theme-christmas .chip--active {
+  border-color: var(--xmas-green-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-christmas body::after {
+    animation: none;
+  }
+}
+
 /* ── Mobile ──────────────────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {

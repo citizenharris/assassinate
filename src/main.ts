@@ -1,6 +1,7 @@
 import { DEFAULT_ROOMS, ROOM_WEAPONS } from "./data.ts";
 import { buildWeaponPool, decodeConfig, encodeConfig, setup, titleCase } from "./game.ts";
 import { d, getLang, setLang, t, translateRoom, translateWeapon } from "./i18n.ts";
+import { isChristmasSeason } from "./theme.ts";
 import type { Plots } from "./types.ts";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -318,9 +319,16 @@ function loadFromHash(): boolean {
   return true;
 }
 
+// ── Christmas theme ───────────────────────────────────────────────────────────
+
+function initChristmasTheme(): void {
+  document.documentElement.classList.toggle("theme-christmas", isChristmasSeason(new Date()));
+}
+
 // ── Init ──────────────────────────────────────────────────────────────────────
 
 function init(): void {
+  initChristmasTheme();
   applyStaticTranslations();
   renderPlayerList();
   renderPlayerCount();
