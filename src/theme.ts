@@ -8,10 +8,12 @@ export const CHRISTMAS_THEMES = ["candy-cane", "holly"] as const;
 
 export type ChristmasTheme = (typeof CHRISTMAS_THEMES)[number];
 
-// Unknown names fall back to the first theme, so a theme dropped in a later
+export const DEFAULT_CHRISTMAS_THEME: ChristmasTheme = "holly";
+
+// Unknown names fall back to the default, so a theme dropped in a later
 // release still leaves the player with a Christmas theme rather than none.
 export function parseChristmasTheme(stored: string | null): ChristmasTheme {
-  return CHRISTMAS_THEMES.find((theme) => theme === stored) ?? CHRISTMAS_THEMES[0];
+  return CHRISTMAS_THEMES.find((theme) => theme === stored) ?? DEFAULT_CHRISTMAS_THEME;
 }
 
 /** A Christmas season, identified by the calendar year it falls in. */

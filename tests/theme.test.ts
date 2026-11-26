@@ -8,15 +8,15 @@ import {
 
 describe("parseChristmasTheme", () => {
   it("reads a known theme", () => {
-    expect(parseChristmasTheme("holly")).toBe("holly");
+    expect(parseChristmasTheme("candy-cane")).toBe("candy-cane");
   });
 
-  it("is candy cane when nothing was chosen", () => {
-    expect(parseChristmasTheme(null)).toBe("candy-cane");
+  it("is holly when nothing was chosen", () => {
+    expect(parseChristmasTheme(null)).toBe("holly");
   });
 
-  it("is candy cane for a theme it doesn't know", () => {
-    expect(parseChristmasTheme("tinsel")).toBe("candy-cane");
+  it("is holly for a theme it doesn't know", () => {
+    expect(parseChristmasTheme("tinsel")).toBe("holly");
   });
 });
 

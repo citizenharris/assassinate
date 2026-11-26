@@ -32,8 +32,8 @@ test.describe("Christmas theme", () => {
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
     });
 
-    test("is the candy cane theme by default", async ({ page }) => {
-      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "candy-cane");
+    test("is the holly theme by default", async ({ page }) => {
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
     });
 
     test("keeps the picker closed until asked", async ({ page }) => {
@@ -62,9 +62,9 @@ test.describe("Christmas theme", () => {
     }
 
     test("remembers the chosen theme after a reload", async ({ page }) => {
-      await pickTheme(page, "holly");
+      await pickTheme(page, "candy-cane");
       await page.reload();
-      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "candy-cane");
     });
 
     for (const theme of ["candy-cane", "holly"]) {
@@ -90,9 +90,9 @@ test.describe("Christmas theme", () => {
     }
 
     test("draws a different title icon for each theme", async ({ page }) => {
-      const candyCane = await titleIcon(page);
-      await pickTheme(page, "holly");
       const holly = await titleIcon(page);
+      await pickTheme(page, "candy-cane");
+      const candyCane = await titleIcon(page);
       expect(holly.image).not.toBe(candyCane.image);
     });
 
@@ -107,9 +107,9 @@ test.describe("Christmas theme", () => {
 
     test("can be turned back on", async ({ page }) => {
       await pickTheme(page, "off");
-      await pickTheme(page, "holly");
+      await pickTheme(page, "candy-cane");
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
-      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "candy-cane");
     });
 
     test("stays off after a reload once turned off", async ({ page }) => {
@@ -134,11 +134,11 @@ test.describe("Christmas theme", () => {
     });
 
     test("comes back as the chosen theme the next season", async ({ page }) => {
-      await pickTheme(page, "holly");
+      await pickTheme(page, "candy-cane");
       await pickTheme(page, "off");
       await page.clock.setFixedTime(NEXT_SEASON);
       await page.reload();
-      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "holly");
+      await expect(page.locator("html")).toHaveAttribute("data-xmas-theme", "candy-cane");
     });
   });
 
