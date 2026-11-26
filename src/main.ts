@@ -1,7 +1,7 @@
 import { DEFAULT_ROOMS, ROOM_WEAPONS } from "./data.ts";
 import { buildWeaponPool, decodeConfig, encodeConfig, setup, titleCase } from "./game.ts";
 import { d, getLang, setLang, t, translateRoom, translateWeapon } from "./i18n.ts";
-import { isChristmasSeason } from "./theme.ts";
+import { isChristmasSeason, isTurnedOffThisSeason, seasonOf } from "./theme.ts";
 import type { Plots } from "./types.ts";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -321,21 +321,17 @@ function loadFromHash(): boolean {
 
 // ── Christmas theme ───────────────────────────────────────────────────────────
 
-// Holds the year the theme was turned off. The season sits inside one
-// calendar year, so the choice lapses on its own when next season starts.
+// Holds the season the theme was turned off in (see seasonOf). Shipped in
+// v1.1.0, so renaming the key would bring the theme back for those players.
 const THEME_OFF_YEAR_KEY = "christmasThemeOffYear";
-
-function currentYear(): string {
-  return String(new Date().getFullYear());
-}
 
 // Storage can throw (blocked cookies, private browsing); the theme is
 // cosmetic, so it must never stop the game from initialising.
-function isTurnedOffThisSeason(): boolean {
+function readOffSeason(): string | null {
   try {
-    return window.localStorage.getItem(THEME_OFF_YEAR_KEY) === currentYear();
+    return window.localStorage.getItem(THEME_OFF_YEAR_KEY);
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -344,7 +340,7 @@ function saveThemeChoice(on: boolean): void {
     if (on) {
       window.localStorage.removeItem(THEME_OFF_YEAR_KEY);
     } else {
-      window.localStorage.setItem(THEME_OFF_YEAR_KEY, currentYear());
+      window.localStorage.setItem(THEME_OFF_YEAR_KEY, seasonOf(new Date()));
     }
   } catch {
     // Choice lasts for this page load only.
@@ -357,12 +353,14 @@ function setChristmasTheme(on: boolean): void {
 }
 
 function initChristmasTheme(): void {
+  const now = new Date();
+
   // Out of season the theme stays off and the toggle stays hidden.
-  if (!isChristmasSeason(new Date())) return;
+  if (!isChristmasSeason(now)) return;
 
   const themeBtn = getElement("theme-btn");
   themeBtn.classList.remove("hidden");
-  setChristmasTheme(!isTurnedOffThisSeason());
+  setChristmasTheme(!isTurnedOffThisSeason(readOffSeason(), now));
 
   themeBtn.addEventListener("click", () => {
     const on = !document.documentElement.classList.contains("theme-christmas");
