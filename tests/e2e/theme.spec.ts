@@ -13,6 +13,19 @@ test.describe("Christmas theme", () => {
     test("is on by default", async ({ page }) => {
       await expect(page.locator("html")).toHaveClass(/theme-christmas/);
     });
+
+    test("can be turned off", async ({ page }) => {
+      await page.locator("#theme-btn").click();
+      await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
+      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
+    });
+
+    test("can be turned back on", async ({ page }) => {
+      await page.locator("#theme-btn").click();
+      await page.locator("#theme-btn").click();
+      await expect(page.locator("html")).toHaveClass(/theme-christmas/);
+      await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "true");
+    });
   });
 
   test.describe("out of season", () => {
@@ -23,6 +36,10 @@ test.describe("Christmas theme", () => {
 
     test("is off", async ({ page }) => {
       await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
+    });
+
+    test("offers no toggle", async ({ page }) => {
+      await expect(page.locator("#theme-btn")).toBeHidden();
     });
   });
 });

@@ -85,6 +85,7 @@ describe("t()", () => {
       "newGameBtn",
       "muteAriaLabel",
       "unmuteAriaLabel",
+      "themeAriaLabel",
       "noPlayersYet",
       "addAtLeast3",
       "noWeaponsAvailable",

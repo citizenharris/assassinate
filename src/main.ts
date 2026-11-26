@@ -321,8 +321,22 @@ function loadFromHash(): boolean {
 
 // ── Christmas theme ───────────────────────────────────────────────────────────
 
+function setChristmasTheme(on: boolean): void {
+  document.documentElement.classList.toggle("theme-christmas", on);
+  getElement("theme-btn").setAttribute("aria-pressed", String(on));
+}
+
 function initChristmasTheme(): void {
-  document.documentElement.classList.toggle("theme-christmas", isChristmasSeason(new Date()));
+  // Out of season the theme stays off and the toggle stays hidden.
+  if (!isChristmasSeason(new Date())) return;
+
+  const themeBtn = getElement("theme-btn");
+  themeBtn.classList.remove("hidden");
+  setChristmasTheme(true);
+
+  themeBtn.addEventListener("click", () => {
+    setChristmasTheme(!document.documentElement.classList.contains("theme-christmas"));
+  });
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────

@@ -605,6 +605,38 @@ button:active {
   color: var(--text-secondary);
 }
 
+/* ── Christmas theme toggle button ───────────────────────────────────────── */
+
+.theme-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 116px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-mid);
+  color: var(--text-dim);
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.theme-btn:hover {
+  border-color: var(--border-active);
+  color: var(--text-secondary);
+}
+
+.theme-btn[aria-pressed="true"] {
+  border-color: var(--xmas-green-dim);
+  color: var(--xmas-gold);
+}
+
 /* ── Version ─────────────────────────────────────────────────────────────── */
 
 .app-version {
