@@ -1,7 +1,7 @@
 import { DEFAULT_ROOMS, ROOM_WEAPONS } from "./data.ts";
 import { buildWeaponPool, decodeConfig, encodeConfig, setup, titleCase } from "./game.ts";
 import { d, getLang, setLang, t, translateRoom, translateWeapon } from "./i18n.ts";
-import { isChristmasSeason, isTurnedOffThisSeason, seasonOf } from "./theme.ts";
+import { isChristmasSeason, isTurnedOffThisSeason, seasonOf, type Season } from "./theme.ts";
 import type { Plots } from "./types.ts";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -336,13 +336,16 @@ function tryStorage<T>(action: (storage: Storage) => T, fallback: T): T {
   }
 }
 
-function readOffSeason(): string | null {
-  return tryStorage((storage) => storage.getItem(THEME_OFF_SEASON_KEY), null);
+// Stored as the year's digits ("2026"). Anything unreadable parses to NaN,
+// which matches no season, so the theme stays on.
+function readOffSeason(): Season | null {
+  const stored = tryStorage((storage) => storage.getItem(THEME_OFF_SEASON_KEY), null);
+  return stored === null ? null : Number(stored);
 }
 
 function saveOffSeason(now: Date): void {
   tryStorage((storage) => {
-    storage.setItem(THEME_OFF_SEASON_KEY, seasonOf(now));
+    storage.setItem(THEME_OFF_SEASON_KEY, String(seasonOf(now)));
   }, undefined);
 }
 

@@ -23,23 +23,28 @@ describe("isChristmasSeason", () => {
   });
 });
 
+describe("seasonOf", () => {
+  it("is the calendar year from the first day of the season", () => {
+    expect(seasonOf(new Date(2026, 10, 15, 0, 0))).toBe(2026);
+  });
+
+  it("is the same calendar year on the last day of the season", () => {
+    expect(seasonOf(new Date(2026, 11, 31, 23, 59))).toBe(2026);
+  });
+});
+
 describe("isTurnedOffThisSeason", () => {
   const december2026 = new Date(2026, 11, 1);
 
   it("is off when turned off earlier this season", () => {
-    expect(isTurnedOffThisSeason("2026", december2026)).toBe(true);
+    expect(isTurnedOffThisSeason(2026, december2026)).toBe(true);
   });
 
   it("is on when turned off in an earlier season", () => {
-    expect(isTurnedOffThisSeason("2025", december2026)).toBe(false);
+    expect(isTurnedOffThisSeason(2025, december2026)).toBe(false);
   });
 
   it("is on when never turned off", () => {
     expect(isTurnedOffThisSeason(null, december2026)).toBe(false);
-  });
-
-  it("recognises the season it was turned off in, from 15 November on", () => {
-    const turnedOffOn15Nov = seasonOf(new Date(2026, 10, 15));
-    expect(isTurnedOffThisSeason(turnedOffOn15Nov, new Date(2026, 11, 31, 23, 59))).toBe(true);
   });
 });

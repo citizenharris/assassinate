@@ -35,6 +35,14 @@ test.describe("Christmas theme", () => {
       await expect(page.locator("#theme-btn")).toHaveAttribute("aria-pressed", "false");
     });
 
+    test("stays off when v1.1.0 saved it as off this season", async ({ page }) => {
+      await page.evaluate(() => {
+        localStorage.setItem("christmasThemeOffYear", "2026");
+      });
+      await page.reload();
+      await expect(page.locator("html")).not.toHaveClass(/theme-christmas/);
+    });
+
     test("comes back on the next season after being turned off", async ({ page }) => {
       await page.locator("#theme-btn").click();
       await page.clock.setFixedTime(NEXT_SEASON);
