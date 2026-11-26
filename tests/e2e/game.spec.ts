@@ -109,8 +109,7 @@ test.describe("Game flow", () => {
 
   test("setup screen is fully reset after New game", async ({ page }) => {
     await page.locator("#new-game-btn").click();
-    // Player list should be empty (can't start immediately)
-    await page.locator("#start-game-btn").click();
-    await expect(page.locator("#setup-error")).toContainText("3 players");
+    await expect(page.locator("#player-list")).toContainText("No players yet");
+    await expect(page.locator("#start-game-btn")).toBeDisabled();
   });
 });

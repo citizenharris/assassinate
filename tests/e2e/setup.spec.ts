@@ -141,13 +141,17 @@ test.describe("Setup screen", () => {
   test("blocks game start with fewer than 3 players", async ({ page }) => {
     await addPlayer(page, "Alice");
     await addPlayer(page, "Bob");
-    await page.locator("#start-game-btn").click();
-    await expect(page.locator("#setup-error")).toContainText("3 players");
-    await expect(page.locator("#setup-screen")).toBeVisible();
+    await expect(page.locator("#start-game-btn")).toBeDisabled();
   });
 
   test("blocks game start with zero players", async ({ page }) => {
-    await page.locator("#start-game-btn").click();
-    await expect(page.locator("#setup-error")).toContainText("3 players");
+    await expect(page.locator("#start-game-btn")).toBeDisabled();
+  });
+
+  test("allows game start with 3 players", async ({ page }) => {
+    await addPlayer(page, "Alice");
+    await addPlayer(page, "Bob");
+    await addPlayer(page, "Charlie");
+    await expect(page.locator("#start-game-btn")).toBeEnabled();
   });
 });
