@@ -91,7 +91,7 @@ export function decodeConfig(encoded: string): GameConfig | null {
     ) {
       return null;
     }
-    const { players, rooms } = parsed as { players: unknown; rooms: unknown };
+    const { players, rooms } = parsed;
     if (
       !Array.isArray(players) ||
       !Array.isArray(rooms) ||
