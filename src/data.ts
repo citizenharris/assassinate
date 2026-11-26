@@ -83,46 +83,12 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a welcome mat",
     "a walking stick",
   ],
-  Garage: [
-    "a screwdriver",
-    "a torch",
-    "a broom",
-    "a paint roller",
-    "a spirit level",
-  ],
-  Patio: [
-    "a plant pot",
-    "a pair of BBQ tongs",
-    "an outdoor cushion",
-  ],
-  "Hot Tub": [
-    "a rubber duck",
-    "a pool noodle",
-    "a towel",
-    "a floating drinks holder",
-  ],
-  Stairs: [
-    "a lightbulb",
-    "a notebook",
-    "a paper chicken",
-    "a shoe",
-    "a sock",
-  ],
-  "Utility Room": [
-    "a mop",
-    "a sponge",
-    "a laundry basket",
-    "a clothes peg",
-    "a dustpan",
-  ],
-  Study: [
-    "a stapler",
-    "a pen",
-    "a notebook",
-    "a rubber band",
-    "a ruler",
-    "a paperclip",
-  ],
+  Garage: ["a screwdriver", "a torch", "a broom", "a paint roller", "a spirit level"],
+  Patio: ["a plant pot", "a pair of BBQ tongs", "an outdoor cushion"],
+  "Hot Tub": ["a rubber duck", "a pool noodle", "a towel", "a floating drinks holder"],
+  Stairs: ["a lightbulb", "a notebook", "a paper chicken", "a shoe", "a sock"],
+  "Utility Room": ["a mop", "a sponge", "a laundry basket", "a clothes peg", "a dustpan"],
+  Study: ["a stapler", "a pen", "a notebook", "a rubber band", "a ruler", "a paperclip"],
 };
 
 export const DEFAULT_ROOMS: readonly string[] = [

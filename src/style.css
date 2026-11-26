@@ -72,15 +72,25 @@ body::before {
   left: 0;
   right: 0;
   height: 55vh;
-  background: radial-gradient(ellipse at 50% 0%, rgba(192, 57, 43, 0.55) 0%, rgba(192, 57, 43, 0.15) 40%, transparent 70%);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(192, 57, 43, 0.55) 0%,
+    rgba(192, 57, 43, 0.15) 40%,
+    transparent 70%
+  );
   pointer-events: none;
   z-index: 0;
   animation: glow-pulse 4s ease-in-out infinite;
 }
 
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ── Container ───────────────────────────────────────────────────────────── */
@@ -196,7 +206,9 @@ input[type="text"] {
   color: var(--text);
   font-family: inherit;
   font-size: 0.95rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 input[type="text"]::placeholder {
@@ -218,7 +230,11 @@ button {
   cursor: pointer;
   border: none;
   border-radius: var(--radius-sm);
-  transition: background 0.15s, opacity 0.15s, box-shadow 0.15s, transform 0.1s;
+  transition:
+    background 0.15s,
+    opacity 0.15s,
+    box-shadow 0.15s,
+    transform 0.1s;
 }
 
 button:active {
@@ -331,7 +347,9 @@ button:active {
   font-size: 0.85rem;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .tag-remove:hover {
@@ -364,7 +382,10 @@ button:active {
   border: 1px solid var(--border-mid);
   color: var(--text-dim);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .chip:hover {
@@ -411,7 +432,10 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .chip-rename:hover {
@@ -493,7 +517,9 @@ button:active {
   background: var(--surface);
   border: 1px solid rgba(192, 57, 43, 0.35);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 32px rgba(192, 57, 43, 0.1), var(--shadow);
+  box-shadow:
+    0 0 32px rgba(192, 57, 43, 0.1),
+    var(--shadow);
   line-height: 1.8;
 }
 
@@ -540,7 +566,9 @@ button:active {
   line-height: 1;
   z-index: 100;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, color 0.15s;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .mute-btn:hover {
@@ -567,7 +595,9 @@ button:active {
   line-height: 1;
   z-index: 100;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, color 0.15s;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .lang-btn:hover {

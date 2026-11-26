@@ -12,7 +12,9 @@ import {
 } from "../src/i18n.ts";
 
 // Reset language before each test so tests don't bleed into each other
-beforeEach(() => { setLang("en"); });
+beforeEach(() => {
+  setLang("en");
+});
 
 // ── getLang / setLang ─────────────────────────────────────────────────────────
 
@@ -58,17 +60,43 @@ describe("t()", () => {
 
   it("returns non-empty strings for every key in both languages", () => {
     const keys: Parameters<typeof t>[0][] = [
-      "title", "h1", "playersHeading", "playerInputPlaceholder",
-      "addPlayerBtn", "roomsHeading", "roomsDescription", "roomInputPlaceholder",
-      "addRoomBtn", "startGameBtn", "copyLinkBtn", "rulesTitle",
-      "rule1", "rule2", "rule3", "rule4", "rule5",
-      "encouragement", "playLabel", "nameInputPlaceholder",
-      "claimBtn", "clearBtn", "newGameBtn",
-      "muteAriaLabel", "unmuteAriaLabel",
-      "noPlayersYet", "addAtLeast3", "noWeaponsAvailable",
-      "needAtLeast3", "needAtLeastOneRoom", "noWeaponsSetupError",
-      "enterYourName", "nameNotInList", "addPlayersBeforeCopying",
-      "copied", "resultFooter", "renameRoomPrompt",
+      "title",
+      "h1",
+      "playersHeading",
+      "playerInputPlaceholder",
+      "addPlayerBtn",
+      "roomsHeading",
+      "roomsDescription",
+      "roomInputPlaceholder",
+      "addRoomBtn",
+      "startGameBtn",
+      "copyLinkBtn",
+      "rulesTitle",
+      "rule1",
+      "rule2",
+      "rule3",
+      "rule4",
+      "rule5",
+      "encouragement",
+      "playLabel",
+      "nameInputPlaceholder",
+      "claimBtn",
+      "clearBtn",
+      "newGameBtn",
+      "muteAriaLabel",
+      "unmuteAriaLabel",
+      "noPlayersYet",
+      "addAtLeast3",
+      "noWeaponsAvailable",
+      "needAtLeast3",
+      "needAtLeastOneRoom",
+      "noWeaponsSetupError",
+      "enterYourName",
+      "nameNotInList",
+      "addPlayersBeforeCopying",
+      "copied",
+      "resultFooter",
+      "renameRoomPrompt",
     ];
     for (const lang of ["en", "it"] as const) {
       setLang(lang);
@@ -206,10 +234,7 @@ describe("translateRoom()", () => {
   it("covers every room in ROOM_WEAPONS", () => {
     setLang("it");
     for (const room of Object.keys(ROOM_WEAPONS)) {
-      expect(
-        ROOM_IT,
-        `Missing Italian translation for room: ${room}`
-      ).toHaveProperty(room);
+      expect(ROOM_IT, `Missing Italian translation for room: ${room}`).toHaveProperty(room);
     }
   });
 });
@@ -239,10 +264,9 @@ describe("translateWeapon()", () => {
     setLang("it");
     const allWeapons = new Set(Object.values(ROOM_WEAPONS).flatMap((ws) => ws ?? []));
     for (const weapon of allWeapons) {
-      expect(
-        WEAPON_IT,
-        `Missing Italian translation for weapon: "${weapon}"`
-      ).toHaveProperty(weapon);
+      expect(WEAPON_IT, `Missing Italian translation for weapon: "${weapon}"`).toHaveProperty(
+        weapon
+      );
     }
   });
 });

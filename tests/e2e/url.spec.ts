@@ -50,12 +50,10 @@ test.describe("URL hash sharing", () => {
     await expect(page.locator("#setup-screen")).toBeVisible();
   });
 
-  test("valid base64 with non-string players falls back to setup screen", async ({
-    page,
-  }) => {
-    const bad = Buffer.from(
-      JSON.stringify({ players: [1, 2, 3], rooms: ["Kitchen"] })
-    ).toString("base64");
+  test("valid base64 with non-string players falls back to setup screen", async ({ page }) => {
+    const bad = Buffer.from(JSON.stringify({ players: [1, 2, 3], rooms: ["Kitchen"] })).toString(
+      "base64"
+    );
     await page.goto(`/#${bad}`);
     await expect(page.locator("#setup-screen")).toBeVisible();
   });
@@ -91,10 +89,7 @@ test.describe("URL hash sharing", () => {
     await expect(page.locator("#copy-link-btn")).toHaveText("Copied!");
   });
 
-  test("copy link button reverts to original text after 2 seconds", async ({
-    page,
-    context,
-  }) => {
+  test("copy link button reverts to original text after 2 seconds", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
