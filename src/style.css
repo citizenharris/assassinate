@@ -30,6 +30,10 @@
 
   --error: #f87171;
 
+  --xmas-green: #2e9e5b;
+  --xmas-green-dim: rgba(46, 158, 91, 0.35);
+  --xmas-gold: #e8b64c;
+
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 14px;
@@ -650,12 +654,6 @@ button:active {
 
 /* Decoration only: pseudo-elements and colours, so layout, text and
    clicks behave exactly as they do with the theme off. */
-
-.theme-christmas {
-  --xmas-green: #2e9e5b;
-  --xmas-green-dim: rgba(46, 158, 91, 0.35);
-  --xmas-gold: #e8b64c;
-}
 
 .theme-christmas body::before {
   background:
