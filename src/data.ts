@@ -19,6 +19,7 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a jug of water",
     "a colander",
     "a spatula",
+    "a metal chicken (there should be one in the kitchen)",
   ],
   Bathroom: [
     "a bar of soap",
@@ -46,6 +47,8 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a bracelet",
     "a coaster",
     "a credit or debit card",
+    "a fireplace poker",
+    "a log of firewood",
   ],
   "Dining Room": [
     "a napkin",
@@ -54,6 +57,7 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a place mat",
     "a salt shaker",
     "a pepper grinder",
+    "a cocktail shaker",
   ],
   "Games Room": [
     "a playing card",
@@ -77,6 +81,7 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a door key",
     "a scarf",
     "a welcome mat",
+    "a walking stick",
   ],
   Garage: [
     "a screwdriver",
@@ -86,9 +91,7 @@ export const ROOM_WEAPONS: Readonly<Record<string, readonly string[] | undefined
     "a spirit level",
   ],
   Patio: [
-    "a garden chair",
     "a plant pot",
-    "a citronella candle",
     "a pair of BBQ tongs",
     "an outdoor cushion",
   ],
