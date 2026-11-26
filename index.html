@@ -4,12 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Assassin</title>
-    <script type="module" crossorigin src="./assets/index-D8x7FtV7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CXh5PFQJ.css">
+    <script type="module" crossorigin src="./assets/index-BJtefq8m.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZuaze-J.css">
   </head>
   <body>
     <audio id="bg-audio" src="./doot-doot.mp3" loop></audio>
-    <button id="mute-btn" class="mute-btn" aria-label="Mute background music" data-i18n-aria-label="muteAriaLabel">♪</button>
+    <button
+      id="mute-btn"
+      class="mute-btn"
+      aria-label="Mute background music"
+      data-i18n-aria-label="muteAriaLabel"
+    >
+      ♪
+    </button>
     <button id="lang-btn" class="lang-btn">IT</button>
 
     <div class="container">
@@ -17,7 +24,6 @@
 
       <!-- ── Setup screen ──────────────────────────────────────────────── -->
       <div id="setup-screen">
-
         <section class="setup-section">
           <h2 data-i18n="playersHeading">Players</h2>
           <div class="input-row">
@@ -39,8 +45,8 @@
         <section class="setup-section">
           <h2 data-i18n="roomsHeading">Rooms</h2>
           <p class="section-description" data-i18n="roomsDescription">
-            Toggle the rooms in your house. Active rooms build the weapon pool —
-            weapons and locations are then assigned independently.
+            Toggle the rooms in your house. Active rooms build the weapon pool — weapons and
+            locations are then assigned independently.
           </p>
           <div id="room-chips" class="chip-grid"></div>
           <div class="input-row">
@@ -60,23 +66,29 @@
 
         <div class="setup-actions">
           <div id="setup-error" class="error"></div>
-          <button id="start-game-btn" class="btn-primary" data-i18n="startGameBtn">Start Game</button>
-          <button id="copy-link-btn" class="btn-secondary" data-i18n="copyLinkBtn">Copy game link</button>
+          <button id="start-game-btn" class="btn-primary" data-i18n="startGameBtn">
+            Start Game
+          </button>
+          <button id="copy-link-btn" class="btn-secondary" data-i18n="copyLinkBtn">
+            Copy game link
+          </button>
         </div>
-
       </div>
 
       <!-- ── Play screen ───────────────────────────────────────────────── -->
       <div id="play-screen" class="hidden">
-
         <div class="rules">
           <div class="rules-title" data-i18n="rulesTitle">The rules</div>
           <div class="rules-content">
             <ol>
-              <li data-i18n-html="rule1">Kill your victim with the specified weapon, <em>only in the specified location</em>.</li>
+              <li data-i18n-html="rule1">
+                Kill your victim with the specified weapon, <em>only in the specified location</em>.
+              </li>
               <li data-i18n="rule2">You must hand them the weapon — throwing it doesn't count.</li>
               <li data-i18n="rule3">The weapon must be handed over undisguised.</li>
-              <li data-i18n="rule4">A successful assassination means you inherit your victim's target.</li>
+              <li data-i18n="rule4">
+                A successful assassination means you inherit your victim's target.
+              </li>
               <li data-i18n="rule5">Last one standing wins.</li>
             </ol>
           </div>
@@ -103,9 +115,12 @@
           <button id="clear-btn" class="btn-danger" data-i18n="clearBtn">Clear screen</button>
         </div>
 
-        <button id="new-game-btn" class="btn-secondary btn-back" data-i18n="newGameBtn">← New game</button>
-
+        <button id="new-game-btn" class="btn-secondary btn-back" data-i18n="newGameBtn">
+          ← New game
+        </button>
       </div>
+
+      <footer id="app-version" class="app-version"></footer>
     </div>
 
   </body>
