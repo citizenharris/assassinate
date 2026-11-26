@@ -575,6 +575,15 @@ button:active {
   color: var(--text-secondary);
 }
 
+/* ── Version ─────────────────────────────────────────────────────────────── */
+
+.app-version {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
 /* ── Mobile ──────────────────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {

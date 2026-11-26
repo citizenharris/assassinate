@@ -376,6 +376,8 @@ function init(): void {
     renderWeaponCount();
   });
 
+  getElement("app-version").textContent = `v${__APP_VERSION__}`;
+
   // Load from URL hash if present, otherwise show setup
   if (!loadFromHash()) {
     showSetupScreen();
